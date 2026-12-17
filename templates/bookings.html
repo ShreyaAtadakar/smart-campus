@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+{% block title %}Bookings | Smart Campus{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4">Room & Resource Bookings</h2>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5>Request a Booking</h5>
+        <form method="POST" action="{{ url_for('bookings') }}" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Booking Type</label>
+                <select name="target_type" id="targetType" class="form-select" required>
+                    <option value="Room">Room</option>
+                    <option value="Resource">Resource</option>
+                </select>
+            </div>
+
+            <div class="col-md-4" id="roomSelect">
+                <label class="form-label">Room</label>
+                <select name="room_id" class="form-select">
+                    <option value="">Choose room</option>
+                    {% for room in rooms %}
+                    <option value="{{ room[0] }}">{{ room[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-4" id="resourceSelect" style="display:none">
+                <label class="form-label">Resource</label>
+                <select name="resource_id" class="form-select">
+                    <option value="">Choose resource</option>
+                    {% for resource in resources %}
+                    <option value="{{ resource[0] }}">{{ resource[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Date</label>
+                <input type="date" name="booking_date" class="form-control"
+                       min="{{ today }}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Start Time</label>
+                <input type="time" name="start_time" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">End Time</label>
+                <input type="time" name="end_time" class="form-control" required>
+            </div>
+
+            <div class="col-12">
+                <button class="btn btn-primary">Submit Booking Request</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h5>Booking Records</h5>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead class="table-primary">
+                    <tr>
+                        <th>ID</th><th>Target</th><th>Date</th>
+                        <th>Time</th><th>Status</th>
+                        {% if user_role == 'Admin' %}<th>Action</th>{% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking[0] }}</td>
+                        <td>{{ booking[1] }}</td>
+                        <td>{{ booking[2] }}</td>
+                        <td>{{ booking[3] }} - {{ booking[4] }}</td>
+                        <td>{{ booking[5] }}</td>
+                        {% if user_role == 'Admin' %}
+                        <td>
+                            {% if booking[5] == 'Pending' %}
+                            <form method="POST" action="{{ url_for('update_booking', booking_id=booking[0]) }}"
+                                  class="d-flex gap-1">
+                                <button name="status" value="Approved"
+                                        class="btn btn-sm btn-success">Approve</button>
+                                <button name="status" value="Rejected"
+                                        class="btn btn-sm btn-danger">Reject</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6" class="text-center">No bookings found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

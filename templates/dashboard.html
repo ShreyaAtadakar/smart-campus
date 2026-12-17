@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Smart Campus{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold">Dashboard</h2>
+        <p class="text-muted">Welcome, {{ user_name }}!</p>
+    </div>
+    <span class="badge bg-primary fs-6">{{ user_role }}</span>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card dashboard-card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Total Rooms</h6>
+                <h2>{{ room_count }}</h2>
+                <a href="{{ url_for('rooms') }}">View rooms →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card dashboard-card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Total Resources</h6>
+                <h2>{{ resource_count }}</h2>
+                <a href="{{ url_for('resources') }}">View resources →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card dashboard-card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="text-muted">My Bookings</h6>
+                <h2>{{ booking_count }}</h2>
+                <a href="{{ url_for('bookings') }}">View bookings →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h5>Quick Actions</h5>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <a href="{{ url_for('bookings') }}" class="btn btn-primary">Book a Room or Resource</a>
+            <a href="{{ url_for('maintenance') }}" class="btn btn-outline-primary">Report Maintenance</a>
+            <a href="{{ url_for('rooms') }}" class="btn btn-outline-secondary">Browse Rooms</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+{% block title %}Resources | Smart Campus{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4">Campus Resources</h2>
+
+{% if user_role == 'Admin' %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5>Add Resource</h5>
+        <form method="POST" action="{{ url_for('resources') }}" class="row g-3">
+            <div class="col-md-3">
+                <input name="resource_name" class="form-control"
+                       placeholder="Resource name" required>
+            </div>
+            <div class="col-md-3">
+                <input name="resource_type" class="form-control"
+                       placeholder="Resource type" required>
+            </div>
+            <div class="col-md-3">
+                <select name="room_id" class="form-select" required>
+                    <option value="">Select room</option>
+                    {% for room in rooms %}
+                    <option value="{{ room[0] }}">{{ room[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button class="btn btn-primary">Add Resource</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+<div class="card shadow-sm border-0">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="table-primary">
+                <tr>
+                    <th>ID</th><th>Resource</th><th>Type</th>
+                    <th>Status</th><th>Room</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for resource in resources %}
+                <tr>
+                    <td>{{ resource[0] }}</td>
+                    <td>{{ resource[1] }}</td>
+                    <td>{{ resource[2] }}</td>
+                    <td>{{ resource[3] }}</td>
+                    <td>{{ resource[4] }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-center">No resources available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
